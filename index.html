@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f4f7fb">
+    <title>IpilWatch | Executive Overview</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="is-loading">
+    <div class="app-shell">
+        <aside class="sidebar" aria-label="Primary navigation">
+            <a class="brand" href="#view-dashboard" data-view-target="dashboard" aria-label="IpilWatch dashboard home">
+                <svg class="brand-logo" viewBox="0 0 150 82" aria-hidden="true">
+                    <path d="M8 49 34 22l13 15L65 8l35 41" fill="#0879dc" />
+                    <path d="m43 39 22-31 31 43H49Z" fill="#172638" />
+                    <path d="m8 49 26-27 13 15-8 12Z" fill="#299b75" />
+                    <path d="M5 55c20-12 42-11 60-3 15 7 28 8 44 2" fill="none" stroke="#42a9e5" stroke-width="5" stroke-linecap="round" />
+                    <path d="M96 45h11l5-18 7 35 6-24 5 10h13" fill="none" stroke="#f28c38" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span class="brand-name">IpilWatch</span>
+                <span class="brand-subtitle">Earthquake &amp; Weather<br>Monitoring Dashboard</span>
+            </a>
+
+            <button id="navToggleButton" class="nav-toggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Open navigation menu">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 7h16M4 12h16M4 17h16" />
+                </svg>
+            </button>
+
+            <nav id="primaryNav" class="primary-nav" aria-label="Dashboard sections">
+                <a class="nav-link active" href="#view-dashboard" data-view-target="dashboard" aria-current="page">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5" /><rect x="13" y="3" width="8" height="8" rx="1.5" /><rect x="3" y="13" width="8" height="8" rx="1.5" /><rect x="13" y="13" width="8" height="8" rx="1.5" /></svg>
+                    <span>Dashboard</span>
+                </a>
+                <a class="nav-link" href="#view-weather" data-view-target="weather">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 18.5h9a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.7 1.1 3.5 3.5 0 0 0 1.3 6.9Z" /><path d="m9 21 1-1.5M14 21l1-1.5" /></svg>
+                    <span>Weather Analytics</span>
+                </a>
+                <a class="nav-link" href="#view-earthquake" data-view-target="earthquake">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2.2-6 4.2 12 2.4-6H21" /></svg>
+                    <span>Earthquake Analytics</span>
+                </a>
+                <a class="nav-link" href="#view-about" data-view-target="about">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M12 11v5M12 7.8h.01" /></svg>
+                    <span>About IpilWatch</span>
+                </a>
+            </nav>
+
+        </aside>
+
+        <div class="main-shell">
+            <header class="page-header" aria-label="Dashboard controls">
+                <div class="hero-art" aria-hidden="true">
+                    <svg viewBox="0 0 640 200" preserveAspectRatio="xMidYMid slice">
+                        <defs>
+                            <linearGradient id="heroSky" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0" stop-color="#d9effc" />
+                                <stop offset="1" stop-color="#ffffff" />
+                            </linearGradient>
+                            <linearGradient id="heroHill" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0" stop-color="#58b8a0" />
+                                <stop offset="1" stop-color="#84cfb5" />
+                            </linearGradient>
+                        </defs>
+                        <rect width="640" height="200" fill="url(#heroSky)" />
+                        <circle cx="511" cy="37" r="20" fill="#fff" opacity=".75" />
+                        <path d="m0 143 122-92 85 61 95-98 123 126 78-83 137 82v61H0Z" fill="#bddff2" />
+                        <path d="m193 112 109-98 123 126-55-27-33 11-43-34-31 15-29-12-24 17Z" fill="#fff" opacity=".9" />
+                        <path d="M0 143c111-36 194-18 283-36 92-19 201-5 357 15v78H0Z" fill="url(#heroHill)" />
+                        <path d="M0 169c110-21 208-4 313-24 112-21 220-3 327 13v42H0Z" fill="#7bc9a6" />
+                        <path d="M274 158h238v42H274Z" fill="#d9e8e8" />
+                        <g fill="#fff" stroke="#b8d5e0" stroke-width="2">
+                            <path d="M321 141h32v39h-32zM362 130h37v50h-37zM408 142h26v38h-26zM443 133h38v47h-38zM490 145h26v35h-26z" />
+                            <path d="M355 129v-11h7v11M394 130v-12h7v12M475 133v-10h7v10" fill="#eaf4f8" />
+                        </g>
+                        <g fill="#f4fbff" stroke="#bdd5e0" stroke-width="2">
+                            <path d="M539 108h40v72h-40z" />
+                            <path d="m535 108 24-19 24 19Z" />
+                            <path d="M551 91V74h5V61h4v13h5v17Z" />
+                            <path d="M555 61h5M558 57v9" fill="none" />
+                            <path d="M553 129h12v24h-12z" fill="#c6ddea" />
+                        </g>
+                        <g fill="#278660">
+                            <path d="M254 178q7-35 14 0ZM270 180q8-46 16 0ZM514 179q9-37 18 0ZM585 180q8-41 16 0ZM609 180q8-32 16 0Z" />
+                        </g>
+                    </svg>
+                </div>
+                <div class="topbar">
+                    <div id="locationPicker" class="location-picker">
+                        <button id="locationDropdownButton" class="location-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="locationOptions" aria-describedby="locationName">
+                            <svg class="location-select-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10.2c0 5-7 10.3-7 10.3S5 15.2 5 10.2a7 7 0 1 1 14 0Z" /><circle cx="12" cy="10" r="2.2" /></svg>
+                            <span class="location-select-copy">
+                                <span class="location-select-label">MONITORING LOCATION</span>
+                                <span id="selectedLocationName" class="location-selected-name">Doña Josefa</span>
+                                <span id="locationName" class="location-approximation" aria-live="polite">Approximate reference coordinates</span>
+                            </span>
+                            <svg class="location-select-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                        </button>
+                        <div id="locationDropdown" class="location-dropdown" hidden>
+                            <label class="location-search" for="locationSearch">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4.5 4.5" /></svg>
+                                <input id="locationSearch" type="search" placeholder="Search barangays" autocomplete="off">
+                            </label>
+                            <div id="locationOptions" class="location-options" role="listbox" aria-label="Ipil barangays"></div>
+                            <p id="locationSearchEmpty" class="location-search-empty" hidden>No barangays match your search.</p>
+                        </div>
+                        <select id="locationSelect" class="sr-only" aria-hidden="true" tabindex="-1"></select>
+                        <template id="locationOptionTemplate">
+                            <button class="location-option" type="button" role="option" aria-selected="false">
+                                <svg class="location-option-pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10.2c0 5-7 10.3-7 10.3S5 15.2 5 10.2a7 7 0 1 1 14 0Z" /><circle cx="12" cy="10" r="2.2" /></svg>
+                                <span class="location-option-name"></span>
+                                <svg class="location-option-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6" /></svg>
+                            </button>
+                        </template>
+                    </div>
+                    <span class="topbar-divider" aria-hidden="true"></span>
+                    <p id="lastUpdated">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2" /><path d="M8 3v4M16 3v4M4 10h16M8 14h2M14 14h2" /></svg>
+                        <span id="lastUpdatedText">Waiting for data</span>
+                    </p>
+                    <button id="refreshButton" class="refresh-button" type="button" aria-label="Refresh dashboard data">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5" /><path d="M5.7 9a7 7 0 0 1 11.6-2L20 12M4 12l2.7 5a7 7 0 0 0 11.6-2" /></svg>
+                        <span>Refresh</span>
+                    </button>
+                    <span id="systemStatus" class="system-status" role="status" data-state="loading">
+                        <span class="system-status-dot" aria-hidden="true"></span>
+                        <span id="systemStatusText">Updating data</span>
+                    </span>
+                </div>
+                <div class="welcome-copy">
+                    <h1 id="dashboardViewTitle">Executive Overview</h1>
+                    <p class="page-subtitle">Earthquake &amp; Weather Monitoring <span aria-hidden="true">•</span> Ipil, Zamboanga Sibugay</p>
+                </div>
+            </header>
+
+            <main id="dashboardMain">
+                <section id="view-dashboard" class="page-view" data-view-panel="dashboard" aria-labelledby="dashboardViewTitle">
+                    <div id="dashboardHeadingSlot"></div>
+                    <div id="dashboardStatsSlot"></div>
+                    <div class="view-section-heading">
+                        <div>
+                            <p class="eyebrow">Monitoring snapshot</p>
+                            <h2>Analytics overview</h2>
+                            <p>Open a monitoring area for its full charts and details.</p>
+                        </div>
+                    </div>
+                    <div class="overview-link-grid">
+                        <a class="overview-link-card weather-overview-card" href="#view-weather" data-view-target="weather">
+                            <span class="panel-icon panel-icon-weather" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.5 18.5h9a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.7 1.1 3.5 3.5 0 0 0 1.3 6.9Z" /><path d="m9 21 1-1.5M14 21l1-1.5" /></svg></span>
+                            <span class="overview-link-copy">
+                                <strong>Weather Analytics</strong>
+                                <span id="dashboardWeatherSummary">Temperature, rainfall, and wind forecasts</span>
+                            </span>
+                            <span class="overview-link-arrow" aria-hidden="true">→</span>
+                        </a>
+                        <a class="overview-link-card earthquake-overview-card" href="#view-earthquake" data-view-target="earthquake">
+                            <span class="panel-icon panel-icon-earthquake" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h4l2.2-6 4.2 12 2.4-6H21" /></svg></span>
+                            <span class="overview-link-copy">
+                                <strong>Earthquake Analytics</strong>
+                                <span id="dashboardEarthquakeSummary">Events, magnitudes, and recent records</span>
+                            </span>
+                            <span class="overview-link-arrow" aria-hidden="true">→</span>
+                        </a>
+                    </div>
+                </section>
+
+                <section id="view-weather" class="page-view" data-view-panel="weather" aria-labelledby="weatherViewTitle" hidden>
+                    <header class="view-page-heading weather-view-heading">
+                        <p class="eyebrow">Live local forecast</p>
+                        <h1 id="weatherViewTitle">Weather Analytics</h1>
+                        <p>Seven-day temperature and rainfall outlook with wind conditions for <span class="view-location-name">Ipil Heights</span>.</p>
+                    </header>
+                    <section class="view-stats-grid weather-view-stats" aria-label="Weather summary">
+                        <article class="stat-card stat-card-temperature">
+                            <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 14.8V5a3 3 0 0 0-6 0v9.8a5 5 0 1 0 6 0Z" /><path d="M11 8v8" /></svg></span>
+                            <div class="stat-content"><p class="stat-label">Current Temperature</p><strong id="weatherCurrentTemperature" class="stat-value">—</strong><p id="weatherTemperatureNote" class="stat-footnote">From Open-Meteo current conditions</p></div>
+                        </article>
+                        <article class="stat-card stat-card-rain">
+                            <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.5 16.5h9a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.7 1.1 3.5 3.5 0 0 0 1.3 6.9Z" /><path d="m9 20 1-1.5M14 20l1-1.5" /></svg></span>
+                            <div class="stat-content"><p class="stat-label">7-Day Rainfall</p><strong id="weatherRainfallTotal" class="stat-value">—</strong><p class="stat-footnote">Total forecast precipitation</p></div>
+                        </article>
+                        <article class="stat-card stat-card-wind">
+                            <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 8h11a2.5 2.5 0 1 0-2.4-3.2M3 12h16a2.5 2.5 0 1 1-2.4 3.2M3 16h7" /></svg></span>
+                            <div class="stat-content"><p class="stat-label">Maximum Wind Speed</p><strong id="weatherWindSpeed" class="stat-value">—</strong><p class="stat-footnote">Forecast maximum · km/h</p></div>
+                        </article>
+                    </section>
+                    <div id="weatherChartSlot" class="analytics-main-grid"></div>
+                </section>
+
+                <section id="view-earthquake" class="page-view" data-view-panel="earthquake" aria-labelledby="earthquakeViewTitle" hidden>
+                    <header class="view-page-heading earthquake-view-heading">
+                        <p class="eyebrow">USGS earthquake catalog</p>
+                        <h1 id="earthquakeViewTitle">Earthquake Analytics</h1>
+                        <p>Recent catalog events near the selected approximate reference point. This data does not predict earthquakes.</p>
+                    </header>
+                    <section class="view-stats-grid earthquake-view-stats" aria-label="Earthquake summary">
+                        <article class="stat-card stat-card-earthquake">
+                            <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h4l2.2-6 4.2 12 2.4-6H21" /></svg></span>
+                            <div class="stat-content"><p class="stat-label">Catalog Events</p><strong id="earthquakeViewEventCount" class="stat-value">—</strong><p id="earthquakeViewDateRange" class="stat-footnote">Selected date range</p></div>
+                        </article>
+                        <article class="stat-card stat-card-earthquake">
+                            <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19h16M6 16l4-5 3 2 5-7" /></svg></span>
+                            <div class="stat-content"><p class="stat-label">Largest Magnitude</p><strong id="earthquakeViewLargestMagnitude" class="stat-value">—</strong><p class="stat-footnote">In the selected catalog results</p></div>
+                        </article>
+                    </section>
+                    <div id="earthquakeChartSlot" class="analytics-main-grid"></div>
+                    <div id="earthquakeEventsSlot" class="analytics-bottom-grid"></div>
+                </section>
+
+                <section id="view-about" class="page-view" data-view-panel="about" aria-labelledby="aboutViewTitle" hidden>
+                    <header class="view-page-heading">
+                        <p class="eyebrow">About the platform</p>
+                        <h1 id="aboutViewTitle">About IpilWatch</h1>
+                        <p>Earthquake &amp; Weather Monitoring Dashboard for Ipil, Zamboanga Sibugay.</p>
+                    </header>
+                    <div class="about-card-grid">
+                        <article class="analytics-panel about-card">
+                            <span class="panel-icon panel-icon-weather" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19h16M5 16l4-5 3 2 5-7" /><circle cx="8" cy="11" r="1" /><circle cx="12" cy="13" r="1" /></svg></span>
+                            <h2>Purpose</h2>
+                            <p>IpilWatch brings local weather forecasts and nearby earthquake catalog activity into one clear monitoring dashboard to support community awareness.</p>
+                        </article>
+                        <article class="analytics-panel about-card">
+                            <span class="panel-icon panel-icon-rain" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5h14v14H5zM8 9h8M8 12h8M8 15h5" /></svg></span>
+                            <h2>Technologies</h2>
+                            <p>Built with HTML, CSS, vanilla JavaScript, and Chart.js. The browser requests public API data directly; no account or API key is required.</p>
+                        </article>
+                    </div>
+                    <div id="aboutSourcesSlot"></div>
+                </section>
+
+                <div id="errorMessageSlot"></div>
+                <div id="legacyDashboardContent" hidden>
+                <section class="stats-grid" aria-label="Current data summary">
+                    <article class="stat-card stat-card-earthquake">
+                        <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h4l2.2-6 4.2 12 2.4-6H21" /></svg></span>
+                        <div class="stat-content">
+                            <p class="stat-label">Earthquake Events</p>
+                            <strong id="statEarthquakeCount" class="stat-value">—</strong>
+                            <p class="stat-footnote">In the selected date range <span id="statEarthquakePeriod">—</span></p>
+                        </div>
+                    </article>
+                    <article class="stat-card stat-card-temperature">
+                        <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 14.8V5a3 3 0 0 0-6 0v9.8a5 5 0 1 0 6 0Z" /><path d="M11 8v8" /></svg></span>
+                        <div class="stat-content">
+                            <p class="stat-label">Current Temperature</p>
+                            <strong id="statCurrentTemperature" class="stat-value">—</strong>
+                            <p id="statTemperatureNote" class="stat-footnote">Current conditions from Open-Meteo</p>
+                        </div>
+                    </article>
+                    <article class="stat-card stat-card-rain">
+                        <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.5 16.5h9a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.7 1.1 3.5 3.5 0 0 0 1.3 6.9Z" /><path d="m9 20 1-1.5M14 20l1-1.5" /></svg></span>
+                        <div class="stat-content">
+                            <p class="stat-label">Expected Rainfall</p>
+                            <strong id="statRainfallTotal" class="stat-value">—</strong>
+                            <p class="stat-footnote">Total forecast in the next 7 days</p>
+                        </div>
+                    </article>
+                    <article class="stat-card stat-card-wind">
+                        <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 8h11a2.5 2.5 0 1 0-2.4-3.2M3 12h16a2.5 2.5 0 1 1-2.4 3.2M3 16h7" /></svg></span>
+                        <div class="stat-content">
+                            <p class="stat-label">Maximum Wind Speed</p>
+                            <strong id="statWindSpeed" class="stat-value">—</strong>
+                            <p class="stat-footnote">Daily forecast maximum · km/h</p>
+                        </div>
+                    </article>
+                </section>
+
+                <div id="errorMessage" class="error-message" role="alert" hidden></div>
+
+                <div class="analytics-main-grid">
+                    <section id="weather-section" class="analytics-panel weather-panel" aria-labelledby="weather-heading">
+                        <div class="panel-heading">
+                            <span class="panel-icon panel-icon-weather" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.5 18.5h9a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.7 1.1 3.5 3.5 0 0 0 1.3 6.9Z" /><path d="m9 21 1-1.5M14 21l1-1.5" /></svg></span>
+                            <div>
+                                <h2 id="weather-heading">Temperature Forecast</h2>
+                                <p>Maximum and minimum · °C</p>
+                            </div>
+                        </div>
+                        <div class="chart-container temperature-chart-container">
+                            <div class="chart-skeleton" aria-hidden="true">
+                                <span class="skeleton-grid skeleton-grid-one"></span><span class="skeleton-grid skeleton-grid-two"></span><span class="skeleton-grid skeleton-grid-three"></span>
+                                <div class="skeleton-line-chart"><i></i><i></i><i></i><i></i><i></i></div>
+                            </div>
+                            <canvas id="temperatureChart" role="img" aria-label="Seven-day maximum and minimum temperature forecast in degrees Celsius"></canvas>
+                        </div>
+                        <div class="weather-insight-strip">
+                            <div id="precipitationProbabilities" class="probability-grid" aria-label="Daily precipitation probability">
+                                <span class="probability-placeholder">Waiting for forecast data…</span>
+                            </div>
+                            <span id="weatherWindSummary" class="weather-wind-summary">Wind forecast loads with weather data.</span>
+                        </div>
+                        <p id="temperatureEmpty" class="empty-message" hidden></p>
+                    </section>
+
+                    <section id="earthquake-section" class="analytics-panel earthquake-panel" aria-labelledby="earthquake-heading">
+                        <div class="panel-heading earthquake-panel-heading">
+                            <span class="panel-icon panel-icon-earthquake" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h4l2.2-6 4.2 12 2.4-6H21" /></svg></span>
+                            <div class="earthquake-heading-copy">
+                                <h2 id="earthquake-heading">Earthquake Frequency</h2>
+                                <p id="earthquakeDescription">Earthquake Frequency (selected date range)</p>
+                            </div>
+                            <fieldset class="date-filter">
+                                <legend>Filter dates</legend>
+                                <label class="sr-only" for="earthquakeStartDate">From date</label>
+                                <input id="earthquakeStartDate" type="date" required aria-label="Earthquake start date">
+                                <span aria-hidden="true">–</span>
+                                <label class="sr-only" for="earthquakeEndDate">To date</label>
+                                <input id="earthquakeEndDate" type="date" required aria-label="Earthquake end date">
+                            </fieldset>
+                        </div>
+                        <div class="chart-container frequency-chart-container">
+                            <div class="chart-skeleton" aria-hidden="true">
+                                <span class="skeleton-grid skeleton-grid-one"></span><span class="skeleton-grid skeleton-grid-two"></span><span class="skeleton-grid skeleton-grid-three"></span>
+                                <div class="skeleton-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                            </div>
+                            <canvas id="earthquakeFrequencyChart" role="img" aria-label="Daily earthquake event count in the selected date range"></canvas>
+                        </div>
+                        <p id="earthquakeEmpty" class="empty-message" hidden></p>
+                    </section>
+                </div>
+
+                <div class="analytics-bottom-grid">
+                    <section class="analytics-panel bottom-panel rainfall-panel" aria-labelledby="rainfall-heading">
+                        <div class="panel-heading compact-panel-heading">
+                            <span class="panel-icon panel-icon-rain" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5c-2.1 3.1-5.5 7-5.5 10.7a5.5 5.5 0 0 0 11 0C17.5 10.5 14.1 6.6 12 3.5Z" /><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5" /></svg></span>
+                            <div><h2 id="rainfall-heading">Rainfall Forecast</h2><p>7-Day Precipitation</p></div>
+                        </div>
+                        <div class="chart-container bottom-chart-container">
+                            <div class="chart-skeleton" aria-hidden="true"><span class="skeleton-grid skeleton-grid-one"></span><span class="skeleton-grid skeleton-grid-two"></span><span class="skeleton-grid skeleton-grid-three"></span><div class="skeleton-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+                            <canvas id="rainfallChart" role="img" aria-label="Seven-day precipitation forecast in millimeters"></canvas>
+                        </div>
+                        <p id="rainfallEmpty" class="empty-message" hidden></p>
+                    </section>
+
+                    <section class="analytics-panel bottom-panel magnitude-panel" aria-labelledby="magnitude-heading">
+                        <div class="panel-heading compact-panel-heading">
+                            <span class="panel-icon panel-icon-earthquake" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19h16M6 16l4-5 3 2 5-7" /></svg></span>
+                            <div><h2 id="magnitude-heading">Magnitude Distribution</h2><p>Earthquake magnitudes</p></div>
+                        </div>
+                        <div class="chart-container bottom-chart-container">
+                            <div class="chart-skeleton" aria-hidden="true"><span class="skeleton-grid skeleton-grid-one"></span><span class="skeleton-grid skeleton-grid-two"></span><span class="skeleton-grid skeleton-grid-three"></span><div class="skeleton-bars"><i></i><i></i><i></i><i></i><i></i></div></div>
+                            <canvas id="earthquakeMagnitudeChart" role="img" aria-label="Earthquake counts by magnitude category"></canvas>
+                        </div>
+                    </section>
+
+                    <section class="analytics-panel bottom-panel recent-events-panel" aria-labelledby="events-heading">
+                        <div class="recent-events-heading">
+                            <div class="panel-heading compact-panel-heading">
+                                <span class="panel-icon panel-icon-earthquake" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="5" cy="6" r="1" /><circle cx="5" cy="12" r="1" /><circle cx="5" cy="18" r="1" /><path d="M9 6h12M9 12h12M9 18h12" /></svg></span>
+                                <div><h2 id="events-heading">Recent Earthquake Events</h2><p id="eventCountLabel">Loading event records…</p></div>
+                            </div>
+                            <button id="viewAllEventsButton" class="view-all-button" type="button" disabled>View All <span aria-hidden="true">→</span></button>
+                        </div>
+                        <div id="earthquakeEventPreview" class="event-preview-list" aria-live="polite">
+                            <p class="event-empty">Earthquake records will appear here after loading.</p>
+                        </div>
+                    </section>
+                </div>
+                </div>
+            </main>
+
+            <footer id="about-section" class="page-footer" hidden>
+                <div class="footer-sources">
+                    <strong>Data Sources:</strong>
+                    <a href="https://earthquake.usgs.gov/fdsnws/event/1/" target="_blank" rel="noopener noreferrer">USGS Earthquake Catalog</a>
+                    <span aria-hidden="true">|</span>
+                    <a href="https://open-meteo.com/en/docs" target="_blank" rel="noopener noreferrer">Open-Meteo Forecast</a>
+                </div>
+                <div class="footer-location">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10.2c0 5-7 10.3-7 10.3S5 15.2 5 10.2a7 7 0 1 1 14 0Z" /><circle cx="12" cy="10" r="2.2" /></svg>
+                    Ipil, Zamboanga Sibugay
+                </div>
+                <p class="footer-tagline">Monitor Today. Prepare for Tomorrow.</p>
+                <p class="footer-disclaimer">
+                    Approximate barangay reference points; weather forecasts and earthquake records are not barangay-level measurements or emergency alerts.
+                    <a href="https://www.philatlas.com/mindanao/r09/zamboanga-sibugay/ipil.html" target="_blank" rel="noopener noreferrer">Coordinate references</a>.
+                </p>
+            </footer>
+        </div>
+    </div>
+
+    <dialog id="earthquakeEventsDialog" class="events-dialog" aria-labelledby="eventsDialogHeading">
+        <div class="dialog-heading">
+            <div>
+                <p class="eyebrow">USGS earthquake catalog</p>
+                <h2 id="eventsDialogHeading">All Earthquake Events</h2>
+                <p id="dialogEventCount">Events in the selected date range.</p>
+            </div>
+            <button id="closeEventsDialog" class="dialog-close" type="button" aria-label="Close event list">×</button>
+        </div>
+        <div class="event-table-wrap dialog-table-wrap">
+            <table class="event-table">
+                <thead>
+                    <tr><th scope="col">Magnitude</th><th scope="col">Location</th><th scope="col">Date and time (PHT)</th><th scope="col">Depth</th></tr>
+                </thead>
+                <tbody id="allEarthquakeEventRows"></tbody>
+            </table>
+        </div>
+    </dialog>
+
+    <script src="script.js"></script>
+</body>
+</html>
